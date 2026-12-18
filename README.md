@@ -2,6 +2,10 @@
 
 > A product + data case study: sentiment and aspect analysis of ~10K real Zomato reviews, turned into a partner-facing feature with a PRD, success metrics, an A/B plan and a working prototype.
 
+**[▶ Try the live demo](https://zomato-restaurant-services-gyizsnecb2xxfbtgpbstkb.streamlit.app/)** · [Read the PRD](docs/PRD.md)
+
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://zomato-restaurant-services-gyizsnecb2xxfbtgpbstkb.streamlit.app/)
+
 A restaurant partner sees their rating slide from 4.1 to 3.6. The partner app shows the stars and the raw reviews, but a busy owner will not read 100 reviews to work out whether the problem is the **food, the staff, the packaging or the price**. Without a diagnosis they fix the wrong thing or nothing at all, ratings keep sliding, discovery and orders drop, and both the partner and Zomato lose GMV.
 
 **PartnerPulse** reads every review, scores six aspects (Food, Service, Delivery, Ambience, Value, Hygiene) against the city, and gives the partner **one thing to fix first**, a **reply-now queue** of angry reviews, and a soft **early warning** before the rating drops.
@@ -18,7 +22,7 @@ A restaurant partner sees their rating slide from 4.1 to 3.6. The partner app sh
 | **Job to be done** | "When my rating drops, tell me what to fix this week, in a way I trust." |
 | **Data** | Kaggle *Zomato Restaurants Hyderabad*: 9,919 reviews, 100 restaurants, May 2016 to May 2019 (after cleaning) |
 | **Stack** | Python, pandas, VADER (+ custom food lexicon), scikit-learn, matplotlib/seaborn, Streamlit |
-| **Outputs** | Executed notebook, reusable pipeline module, 2 trained models, partner scorecard, Streamlit prototype, PRD |
+| **Outputs** | Executed notebook, reusable pipeline module, 2 trained models, partner scorecard, [live Streamlit prototype](https://zomato-restaurant-services-gyizsnecb2xxfbtgpbstkb.streamlit.app/), PRD |
 
 ## Key results
 
@@ -65,13 +69,13 @@ raw reviews ─► clean ─► sentence-level sentiment ─► aspect sentiment
 
 ## The prototype
 
-`app/streamlit_app.py` shows what a partner would see: health score, segment, the fix-first card with the three latest reviews behind it, complaint rates vs city, rating trend, early-warning risk, and the reply-now queue. A second tab scores any review you paste in.
+`app/streamlit_app.py` shows what a partner would see: health score, segment, the fix-first card with the three latest reviews behind it, complaint rates vs city, rating trend, early-warning risk, and the reply-now queue. A second tab scores any review you paste in. **Try it live: [zomato-restaurant-services-gyizsnecb2xxfbtgpbstkb.streamlit.app](https://zomato-restaurant-services-gyizsnecb2xxfbtgpbstkb.streamlit.app/)**
 
 ## Run it
 
 ```bash
-git clone https://github.com/Mann-001/partnerpulse-zomato-review-insights.git
-cd partnerpulse-zomato-review-insights
+git clone https://github.com/Mann-001/Zomato-Restaurant-Services.git
+cd Zomato-Restaurant-Services
 pip install -r requirements.txt
 
 jupyter notebook notebooks/PartnerPulse_Analysis.ipynb   # re-run the analysis
